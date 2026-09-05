@@ -1,6 +1,6 @@
 module github.com/giongto35/cloud-game/v3
 
-go 1.26.0
+go 1.27.0
 
 require (
 	github.com/VictoriaMetrics/metrics v1.44.0
