@@ -1,7 +1,8 @@
 package com
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"math/rand/v2"
 	"net"
@@ -18,7 +19,7 @@ import (
 type TestIn struct {
 	Id      Uid
 	T       uint8
-	Payload json.RawMessage
+	Payload jsontext.Value
 }
 
 func (i TestIn) GetId() Uid         { return i.Id }
