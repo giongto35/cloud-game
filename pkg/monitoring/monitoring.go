@@ -40,7 +40,8 @@ func New(conf config.Monitoring, baseAddr string, log *logger.Logger) *Monitorin
 					Handle("/goroutine", pprof.Handler("goroutine")).
 					Handle("/heap", pprof.Handler("heap")).
 					Handle("/mutex", pprof.Handler("mutex")).
-					Handle("/threadcreate", pprof.Handler("threadcreate"))
+					Handle("/threadcreate", pprof.Handler("threadcreate")).
+					Handle("/goroutineleak", pprof.Handler("goroutineleak"))
 			}
 			if conf.MetricEnabled {
 				h.Prefix(conf.URLPrefix)

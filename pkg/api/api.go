@@ -17,7 +17,8 @@
 package api
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"strings"
 )
@@ -40,9 +41,9 @@ type (
 )
 
 type In[I Id] struct {
-	Id      I               `json:"id,omitempty"`
-	Payload json.RawMessage `json:"p,omitempty"` // should be json.RawMessage for 2-pass unmarshal
-	T       PT              `json:"t"`
+	Id      I              `json:"id,omitempty"`
+	Payload jsontext.Value `json:"p,omitempty"` // should be jsontext.Value for the 2-pass unmarshal
+	T       PT             `json:"t"`
 }
 
 func (i In[I]) GetId() I           { return i.Id }

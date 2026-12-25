@@ -1,7 +1,7 @@
 package worker
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
 	"github.com/giongto35/cloud-game/v3/pkg/api"
 	"github.com/giongto35/cloud-game/v3/pkg/com"
@@ -16,7 +16,7 @@ import (
 // buildConnQuery builds initial connection data query to a coordinator.
 func buildConnQuery(id com.Uid, conf config.Worker, address string) (string, error) {
 	addr := conf.GetPingAddr(address)
-	return toJson(api.ConnectionRequest[com.Uid]{
+	return toJson(&api.ConnectionRequest[com.Uid]{
 		Addr:    addr.Hostname(),
 		Id:      id,
 		IsHTTPS: conf.Server.Https,

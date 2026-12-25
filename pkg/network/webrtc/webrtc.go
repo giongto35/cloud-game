@@ -2,7 +2,8 @@ package webrtc
 
 import (
 	"cmp"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"strings"
 	"time"
@@ -77,7 +78,7 @@ func (p *Peer) NewConnection(vCodec string, signaller func(ice *string)) (err er
 		candidate := ice.ToJSON()
 		p.log.Debug().Str("local", candidate.Candidate).Msg("rtc [ice] candidate")
 
-		encoded, err := toJson(candidate)
+		encoded, err := toJson(&candidate)
 		if err != nil {
 			p.log.Error().Err(err).Msg("rtc [ice] candidate marshal")
 			return
@@ -130,7 +131,7 @@ func (p *Peer) OfferAnswer(offer bool) (string, error) {
 		return "", err
 	}
 
-	encoded, err := toJson(sdp)
+	encoded, err := toJson(&sdp)
 	if err != nil {
 		return "", err
 	}
@@ -285,10 +286,11 @@ func (p *Peer) logx(err error) { p.log.Error().Err(err) }
 
 func fromJson[T any](data string) (T, error) {
 	x := new(T)
-	return *x, json.Unmarshal([]byte(data), x)
+	// decode straight from the string to avoid a full []byte copy of the message
+	return *x, json.UnmarshalDecode(jsontext.NewDecoder(strings.NewReader(data)), x)
 }
 
-func toJson[T any](data T) (string, error) {
+func toJson[T any](data *T) (string, error) {
 	b, err := json.Marshal(data)
 	if err != nil {
 		return "", err
